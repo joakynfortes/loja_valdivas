@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos - TechStore | Sua Loja de Eletrônicos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><h1><i class="fas fa-laptop"></i> TechStore</h1></a>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="produtos.html" class="active">Produtos</a></li>
+                    <li><a href="index.html#categories">Categorias</a></li>
+                    <li><a href="index.html#about">Sobre</a></li>
+                    <li><a href="index.html#contact">Contato</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Buscar produtos...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- breadcrumb -->
+    <section class="breadcrumb-section" style="padding: 2rem 0; background: #f8f9fa; margin-top: 80px;">
+        <div class="container">
+            <nav class="breadcrumb">
+                <span class="breadcrumb-item"><a href="index.html">Início</a></span>
+                <span class="breadcrumb-item active">Produtos</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- page header -->
+    <section class="page-header" style="padding: 3rem 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+        <div class="container">
+            <div class="text-center">
+                <h1 style="font-size: 3rem; margin-bottom: 1rem;">Catálogo Completo</h1>
+                <p style="font-size: 1.2rem; opacity: 0.9;">Explore nossa ampla seleção de produtos tecnológicos</p>
+                <div style="margin-top: 2rem;">
+                    <span id="productCount" style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 25px; font-weight: bold;"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- filters section -->
+    <section class="filters-section" style="padding: 2rem 0; background: white; border-bottom: 1px solid #e9ecef;">
+        <div class="container">
+            <div class="filters-container" style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;">
+                <div class="filter-group" style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+                    <div class="filter-item">
+                        <label for="categoryFilter" style="margin-right: 0.5rem; font-weight: 500;">Categoria:</label>
+                        <select id="categoryFilter" style="padding: 0.5rem 1rem; border: 2px solid #e9ecef; border-radius: 5px; background: white;">
+                            <option value="">Todas as Categorias</option>
+                            <option value="notebooks">Notebooks</option>
+                            <option value="smartphones">Smartphones</option>
+                            <option value="perifericos">Periféricos</option>
+                            <option value="monitores">Monitores</option>
+                            <option value="componentes">Componentes</option>
+                            <option value="audio">Áudio</option>
+                            <option value="gaming">Gaming</option>
+                            <option value="acessorios">Acessórios</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label for="priceFilter" style="margin-right: 0.5rem; font-weight: 500;">Preço:</label>
+                        <select id="priceFilter" style="padding: 0.5rem 1rem; border: 2px solid #e9ecef; border-radius: 5px; background: white;">
+                            <option value="">Todos os Preços</option>
+                            <option value="0-500">Até R$ 500</option>
+                            <option value="500-1000">R$ 500 - R$ 1.000</option>
+                            <option value="1000-2000">R$ 1.000 - R$ 2.000</option>
+                            <option value="2000-5000">R$ 2.000 - R$ 5.000</option>
+                            <option value="5000+">Acima de R$ 5.000</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label for="brandFilter" style="margin-right: 0.5rem; font-weight: 500;">Marca:</label>
+                        <select id="brandFilter" style="padding: 0.5rem 1rem; border: 2px solid #e9ecef; border-radius: 5px; background: white;">
+                            <option value="">Todas as Marcas</option>
+                            <option value="apple">Apple</option>
+                            <option value="samsung">Samsung</option>
+                            <option value="dell">Dell</option>
+                            <option value="hp">HP</option>
+                            <option value="lenovo">Lenovo</option>
+                            <option value="asus">ASUS</option>
+                            <option value="acer">Acer</option>
+                            <option value="lg">LG</option>
+                            <option value="logitech">Logitech</option>
+                            <option value="corsair">Corsair</option>
+                            <option value="razer">Razer</option>
+                            <option value="nvidia">NVIDIA</option>
+                            <option value="amd">AMD</option>
+                            <option value="intel">Intel</option>
+                            <option value="sony">Sony</option>
+                            <option value="jbl">JBL</option>
+                            <option value="hyperx">HyperX</option>
+                            <option value="steelseries">SteelSeries</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="sort-group" style="display: flex; gap: 1rem; align-items: center;">
+                    <label for="sortFilter" style="font-weight: 500;">Ordenar por:</label>
+                    <select id="sortFilter" style="padding: 0.5rem 1rem; border: 2px solid #e9ecef; border-radius: 5px; background: white;">
+                        <option value="name">Nome A-Z</option>
+                        <option value="name-desc">Nome Z-A</option>
+                        <option value="price-low">Menor Preço</option>
+                        <option value="price-high">Maior Preço</option>
+                        <option value="rating">Melhor Avaliação</option>
+                        <option value="newest">Mais Recentes</option>
+                    </select>
+                    <div class="view-toggle" style="display: flex; border: 2px solid #e9ecef; border-radius: 5px; overflow: hidden;">
+                        <button id="gridView" class="view-btn active" style="padding: 0.5rem; border: none; background: #007bff; color: white; cursor: pointer;">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button id="listView" class="view-btn" style="padding: 0.5rem; border: none; background: white; color: #666; cursor: pointer;">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="active-filters" id="activeFilters" style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                <!-- filtros ativos serao exibidos aqui -->
+            </div>
+        </div>
+    </section>
+
+    <!-- products section -->
+    <section class="products-section" style="padding: 3rem 0;">
+        <div class="container">
+            <div class="products-grid" id="productsGrid">
+                <!-- os produtos serao carregados via javascript -->
+            </div>
+            
+            <!-- loading -->
+            <div id="loadingProducts" class="text-center" style="padding: 2rem; display: none;">
+                <div class="loading" style="width: 40px; height: 40px; margin: 0 auto 1rem;"></div>
+                <p>Carregando produtos...</p>
+            </div>
+            
+            <!-- load more button -->
+            <div class="text-center" style="margin-top: 3rem;">
+                <button id="loadMoreBtn" class="btn" style="display: none; padding: 1rem 2rem; background: #007bff; color: white; border: none; border-radius: 8px; font-weight: 500; cursor: pointer;">
+                    Carregar Mais Produtos
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- cart modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Carrinho de Compras</h3>
+                <span class="close" id="closeCart">&times;</span>
+            </div>
+            <div class="modal-body" id="cartItems">
+                <!-- itens do carrinho serao carregados aqui -->
+            </div>
+            <div class="modal-footer">
+                <div class="cart-total">
+                    <strong>Total: R$ <span id="cartTotal">0,00</span></strong>
+                </div>
+                <button class="checkout-btn">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechStore</h3>
+                    <p>Sua loja de eletrônicos de confiança</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="produtos.html">Produtos</a></li>
+                        <li><a href="index.html#about">Sobre</a></li>
+                        <li><a href="index.html#contact">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categorias</h4>
+                    <ul>
+                        <li><a href="produtos.html?category=notebooks">Notebooks</a></li>
+                        <li><a href="produtos.html?category=smartphones">Smartphones</a></li>
+                        <li><a href="produtos.html?category=perifericos">Periféricos</a></li>
+                        <li><a href="produtos.html?category=monitores">Monitores</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Atendimento</h4>
+                    <ul>
+                        <li><a href="#">Central de Ajuda</a></li>
+                        <li><a href="#">Política de Troca</a></li>
+                        <li><a href="#">Garantia</a></li>
+                        <li><a href="#">Entrega</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechStore. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="products-data.js"></script>
+    <script src="produtos.js"></script>
+</body>
+</html>
